@@ -1,0 +1,6 @@
+{
+  "name": "ET — Educational Training",
+  "description": "ET (Educational Training) in Anyigba, Kogi State, Nigeria. Practical digital technology, business, and professional training platform. Learn, Develop, Succeed.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

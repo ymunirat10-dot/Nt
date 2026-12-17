@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated ET student, instructor, or administrator profile.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "role": { "type": "string", "enum": ["student", "instructor", "admin"] },
+        "qualification": { "type": "string", "maxLength": 120 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "phone", "role", "active", "createdAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Training programme offered by ET Anyigba.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "shortDescription": { "type": "string", "maxLength": 500 },
+        "duration": { "type": "string", "maxLength": 40 },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced", "All Levels"] },
+        "format": { "type": "string", "enum": ["In-Person (Anyigba)", "Live Online", "Hybrid"] },
+        "tuition": { "type": "string", "maxLength": 30 },
+        "featured": { "type": "boolean" }
+      },
+      "required": ["title", "category", "shortDescription", "duration", "level", "format"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Student programme registration record.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "preferredFormat": { "type": "string", "enum": ["In-Person (Anyigba)", "Live Online", "Hybrid"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "contacted"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "phone", "courseId", "preferredFormat", "status", "createdAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Student course progress and status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "progress": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "completed"] }
+      },
+      "required": ["userId", "courseId", "progress", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "User profiles isolated by owner or admin." },
+    "/courses/{courseId}": { "schema": "Course", "description": "Publicly readable course catalog; admin-managed writes." },
+    "/registrations/{registrationId}": { "schema": "Registration", "description": "Student applications; admin-managed review." },
+    "/enrollments/{enrollmentId}": { "schema": "Enrollment", "description": "Student enrollments scoped to userId." }
+  }
+}
